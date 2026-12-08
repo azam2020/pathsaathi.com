@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathSaathi — Guidance, Financial Aid &amp; Voluntary Community Support</title>
+  <meta name="description" content="PathSaathi is a community-driven social initiative offering confidential guidance and counselling, emergency financial help, and volunteer-led care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Urgent Support Top Bar -->
+  <div class="helpline-bar" role="region" aria-label="Helpline information">
+    <div class="container helpline-inner">
+      <span>
+        <strong>Need urgent guidance or support?</strong>
+        Mail <a href="mailto:mobin8933033@gmail.com">mobin8933033@gmail.com</a>
+        or call <a href="tel:73899872663">73899872663</a>
+      </span>
+      <button type="button" class="link-btn" id="openHistoryBtn" aria-label="View saved local submissions">
+        Saved Requests (<span id="savedCount">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="PathSaathi Home">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-text">
+          <strong>PathSaathi</strong>
+          <small>Social Care &amp; Guidance Network</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#causes">Our Causes</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#programs">Initiatives</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support-desk" class="btn btn-primary btn-sm">Reach Out / Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Independent Social Support Initiative</span>
+          <h1>Walking beside you through life’s hardest turns—with care, dignity, and real action.</h1>
+          <p class="lead">
+            PathSaathi connects individuals and families with confidential guidance and counselling,
+            timely financial assistance, and committed volunteers. Whether you need support or want
+            to stand up for someone else, your message reaches us directly.
+          </p>
+          <div class="hero-actions">
+            <a href="#support-desk" class="btn btn-primary" data-select-cause="counselling">Seek Guidance / Counselling</a>
+            <a href="#support-desk" class="btn btn-secondary" data-select-cause="financial">Request Financial Help</a>
+            <a href="#support-desk" class="btn btn-outline" data-select-cause="volunteer">Volunteer / Support</a>
+          </div>
+          <ul class="trust-pills" aria-label="Core commitments">
+            <li>Confidential Care</li>
+            <li>Direct Human Review</li>
+            <li>Call: 73899872663</li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="How we help summary">
+          <h2>Choose how we can connect</h2>
+          <p>Pick a cause below to see what details to share and submit directly to our inbox.</p>
+          <div class="quick-cards">
+            <button type="button" class="quick-item" data-select-cause="counselling">
+              <span class="quick-icon" aria-hidden="true">💬</span>
+              <span>
+                <strong>Guidance &amp; Counselling</strong>
+                <small>Mental wellness, career direction, academic &amp; family support</small>
+              </span>
+            </button>
+            <button type="button" class="quick-item" data-select-cause="financial">
+              <span class="quick-icon" aria-hidden="true">🤝</span>
+              <span>
+                <strong>Financial Help</strong>
+                <small>Education fees, urgent medical aid, essentials &amp; rent relief</small>
+              </span>
+            </button>
+            <button type="button" class="quick-item" data-select-cause="volunteer">
+              <span class="quick-icon" aria-hidden="true">🌱</span>
+              <span>
+                <strong>Voluntary Support</strong>
+                <small>Offer your time, mentorship, skills, or community resources</small>
+              </span>
+            </button>
+            <button type="button" class="quick-item" data-select-cause="partnership">
+              <span class="quick-icon" aria-hidden="true">🏛️</span>
+              <span>
+                <strong>Referrals &amp; Community Drives</strong>
+                <small>Refer someone in need or collaborate on local workshops</small>
+              </span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Causes Section -->
+    <section id="causes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Where We Focus</span>
+          <h2>Core Causes We Serve</h2>
+          <p>Every submission is reviewed personally—never ignored by bots. Select the area that fits what you need or how you want to help.</p>
+        </div>
+
+        <div class="causes-grid">
+          <article class="cause-card">
+            <div class="cause-badge">Pillar 01</div>
+            <h3>Guidance &amp; Counselling</h3>
+            <p>
+              Career confusion, exam stress, emotional burnout, or difficult family situations are easier to face
+              when someone listens without judgment. Share your situation and connect with a mentor or counsellor
+              for practical clarity and emotional grounding.
+            </p>
+            <ul class="checklist">
+              <li>Confidential 1-on-1 listening &amp; emotional support</li>
+              <li>Student, career &amp; skill-building direction</li>
+              <li>Family &amp; personal decision guidance</li>
+            </ul>
+            <a href="#support-desk" class="card-cta" data-select-cause="counselling">Mail for Guidance &rarr;</a>
+          </article>
+
+          <article class="cause-card">
+            <div class="cause-badge">Pillar 02</div>
+            <h3>Financial Help &amp; Relief</h3>
+            <p>
+              Unexpected medical bills, overdue tuition, or household emergencies can push families into crisis.
+              Tell us honestly what support is needed and our team will reach out privately to verify and coordinate
+              practical assistance.
+            </p>
+            <ul class="checklist">
+              <li>School, college &amp; exam fee support</li>
+              <li>Urgent medicine &amp; healthcare assistance</li>
+              <li>Emergency ration &amp; household relief</li>
+            </ul>
+            <a href="#support-desk" class="card-cta" data-select-cause="financial">Request Financial Help &rarr;</a>
+          </article>
+
+          <article class="cause-card">
+            <div class="cause-badge">Pillar 03</div>
+            <h3>Voluntary Support &amp; Giving</h3>
+            <p>
+              Community resilience grows when people step forward with whatever they can offer—guidance hours,
+              teaching, fieldwork, technical skills, books, or financial contributions for verified causes.
+            </p>
+            <ul class="checklist">
+              <li>Volunteer as a mentor, listener, or organizer</li>
+              <li>Contribute study materials, devices, or ration kits</li>
+              <li>Sponsor a student or emergency relief case</li>
+            </ul>
+            <a href="#support-desk" class="card-cta" data-select-cause="volunteer">Offer Voluntary Support &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Support & Mail Desk -->
+    <section id="support-desk" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Direct Support Desk</span>
+          <h2>Submit Your Details &amp; Message</h2>
+          <p>
+            Choose a cause tab to read its specific guidance, enter your name, contact number, email, and message,
+            and submit directly to <a href="mailto:mobin8933033@gmail.com">mobin8933033@gmail.com</a>.
+          </p>
+        </div>
+
+        <div class="desk-wrapper">
+          <!-- Cause Tabs -->
+          <div class="cause-tabs" role="tablist" aria-label="Select support cause">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cause="counselling">
+              Guidance &amp; Counselling
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cause="financial">
+              Financial Help
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cause="volunteer">
+              Volunteer / Support
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cause="partnership">
+              Referrals &amp; Drives
+            </button>
+          </div>
+
+          <div class="desk-grid">
+            <!-- Left Panel: Cause Description -->
+            <aside class="cause-detail-panel" id="causeDetailPanel" aria-live="polite">
+              <span class="detail-tag" id="detailTag">Confidential Care</span>
+              <h3 id="detailTitle">Guidance &amp; Counselling Support</h3>
+              <p id="detailDescription">
+                Need someone to talk to or help navigating a personal, academic, or career challenge? Share what you are
+                going through in your own words. We respond privately by email or phone—never sharing your story without consent.
+              </p>
+
+              <div class="detail-box">
+                <h4 id="detailExpectHeading">What to include in your message</h4>
+                <ul id="detailChecklist">
+                  <li>Area you need guidance on (emotional support, career, education, family)</li>
+                  <li>Preferred way to reach you (email, phone call, or WhatsApp/SMS)</li>
+                  <li>Any time window that works best for a private conversation</li>
+                </ul>
+              </div>
+
+              <div class="direct-mail-note">
+                <div><strong>Direct Email:</strong> <a id="directEmailLink" href="mailto:mobin8933033@gmail.com">mobin8933033@gmail.com</a></div>
+                <div><strong>Contact No:</strong> <a href="tel:73899872663">73899872663</a></div>
+                <p>When hosted online (e.g. GitHub Pages), submitting sends directly via web email relay—with Gmail &amp; email-app options always available.</p>
+              </div>
+            </aside>
+
+            <!-- Right Panel: Form -->
+            <div class="form-panel">
+              <form id="ngoSupportForm" novalidate>
+                <input type="hidden" id="causeInput" name="cause" value="counselling" />
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="name" required />
+                    <small class="field-error" id="fullNameError"></small>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="contactNumber">Contact Number <span class="req">*</span></label>
+                    <input type="tel" id="contactNumber" name="contactNumber" placeholder="e.g., 73899872663" autocomplete="tel" required />
+                    <small class="field-error" id="contactNumberError"></small>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="emailAddress">Email Address <span class="req">*</span></label>
+                    <input type="email" id="emailAddress" name="emailAddress" placeholder="e.g., you@example.com" autocomplete="email" required />
+                    <small class="field-error" id="emailAddressError"></small>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="subTopic" id="subTopicLabel">Guidance Topic <span class="req">*</span></label>
+                    <select id="subTopic" name="subTopic" required>
+                      <option value="Emotional & Mental Well-being">Emotional &amp; Mental Well-being</option>
+                      <option value="Career & Education Mentoring">Career &amp; Education Mentoring</option>
+                      <option value="Family & Relationship Guidance">Family &amp; Relationship Guidance</option>
+                      <option value="Stress & Life Transition">Stress &amp; Life Transition</option>
+                      <option value="Other Personal Guidance">Other Personal Guidance</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="preferredContact">Preferred Reply Method</label>
+                    <select id="preferredContact" name="preferredContact">
+                      <option value="Email">Email</option>
+                      <option value="Phone Call">Phone Call</option>
+                      <option value="WhatsApp / SMS">WhatsApp / SMS</option>
+                      <option value="Any">Either Email or Phone</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cityLocation">City / Region (Optional)</label>
+                    <input type="text" id="cityLocation" name="cityLocation" placeholder="Helps connect local volunteers or aid" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="messageText" id="messageLabel">Your Message / Situation Details <span class="req">*</span></label>
+                  <textarea id="messageText" name="messageText" rows="5" placeholder="Describe how we can support you, your availability, or anything important our team should know..." required></textarea>
+                  <small class="field-error" id="messageTextError"></small>
+                </div>
+
+                <label class="consent-check">
+                  <input type="checkbox" id="consentBox" required />
+                  <span>I consent to PathSaathi reviewing these details confidentially to respond to my request.</span>
+                </label>
+                <small class="field-error" id="consentBoxError"></small>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Submit Guidance Request</button>
+                  <button type="button" class="btn btn-ghost" id="resetFormBtn">Clear</button>
+                </div>
+              </form>
+
+              <!-- Submission Confirmation Box -->
+              <div class="confirmation-card" id="confirmationCard" hidden aria-live="polite">
+                <div class="confirm-header">
+                  <span class="confirm-badge" id="confirmBadge">Submitting...</span>
+                  <span class="ref-code" id="confirmRef">PS-0000</span>
+                </div>
+                <h3>Thank you, <span id="confirmName">Friend</span>.</h3>
+                <p id="confirmDeliveryMessage">
+                  Preparing your request for <strong id="confirmRecipient">mobin8933033@gmail.com</strong>...
+                </p>
+                <pre class="mail-preview" id="mailPreview"></pre>
+                <div class="confirm-actions">
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="gmailActionBtn">Send via Gmail (Web)</a>
+                  <a href="#" class="btn btn-secondary" id="mailtoActionBtn">Send via Email App</a>
+                  <button type="button" class="btn btn-outline" id="copyPayloadBtn">Copy Message</button>
+                  <button type="button" class="btn btn-ghost" id="newRequestBtn">New Request</button>
+                </div>
+                <small class="copy-status" id="copyStatus"></small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simple &amp; Accountable</span>
+          <h2>How Your Request Is Handled</h2>
+          <p>From the moment you write to us, every step is handled personally and privately.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Private Intake</h3>
+            <p>Your name, contact number, email, and message are routed directly to our desk—never shared publicly.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Personal Review</h3>
+            <p>We review urgency and reach back via your preferred channel (email, phone call, or WhatsApp/SMS).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Action &amp; Follow-Up</h3>
+            <p>Whether arranging a guidance call, verifying financial relief, or onboarding a volunteer, we stay connected until resolved.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aligned Community Programs -->
+    <section id="programs" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Community Initiatives</span>
+          <h2>Other Aligned Ways We Help</h2>
+          <p>Beyond individual inquiries, PathSaathi brings people together through practical community support.</p>
+        </div>
+
+        <div class="programs-grid">
+          <article class="program-card">
+            <h3>Student &amp; Career Mentorship</h3>
+            <p>One-on-one direction for students choosing streams, preparing resumes, or figuring out skill paths without expensive coaching.</p>
+            <span class="program-meta">Free Mentorship &bull; Remote &amp; Phone</span>
+          </article>
+
+          <article class="program-card">
+            <h3>Emergency Ration &amp; Medical Aid</h3>
+            <p>Targeted short-term relief for families facing sudden medical costs, utility shutoffs, or food insecurity.</p>
+            <span class="program-meta">Verified Need &bull; Dignity-First</span>
+          </article>
+
+          <article class="program-card">
+            <h3>Book &amp; Device Sharing Bank</h3>
+            <p>Matching donated textbooks, study notes, and working laptops from volunteers directly to learners who need them.</p>
+            <span class="program-meta">Community Contributed</span>
+          </article>
+
+          <article class="program-card">
+            <h3>Refer Someone Without Internet</h3>
+            <p>Know an elderly neighbor, daily-wage worker, or student who cannot fill out a form? Submit their details via our Referrals tab.</p>
+            <span class="program-meta">Outreach Support &bull; Call 73899872663</span>
+          </article>
+        </div>
+
+        <div class="charter-banner">
+          <div>
+            <h3>Need to speak directly right now?</h3>
+            <p>
+              You can always reach out directly at <strong>mobin8933033@gmail.com</strong> or call
+              <strong>73899872663</strong>. No judgment, no fees, and complete respect for your privacy.
+            </p>
+          </div>
+          <a href="#support-desk" class="btn btn-secondary" data-select-cause="volunteer">Support Our Work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="eyebrow">Questions &amp; Clarity</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Is guidance or counselling through PathSaathi free?</summary>
+            <p>Yes. Initial guidance, listening sessions, and mentorship connections are completely free.</p>
+          </details>
+          <details>
+            <summary>Where do my submitted details go?</summary>
+            <p>All requests are routed to our care email (mobin8933033@gmail.com) and are only used to review your request and follow up with you.</p>
+          </details>
+          <details>
+            <summary>Why do you ask for both email and contact number?</summary>
+            <p>Your email lets us share helpful links or written guidance, while your contact number helps us reach you quickly for urgent requests or voice calls.</p>
+          </details>
+          <details>
+            <summary>How can I support PathSaathi voluntarily?</summary>
+            <p>Use the “Volunteer / Support” tab above to tell us whether you want to mentor, assist locally, donate books/essentials, or support a case financially.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">PS</span>
+          <span class="brand-text">
+            <strong>PathSaathi</strong>
+            <small>Social Care &amp; Guidance Network</small>
+          </span>
+        </div>
+        <p class="footer-note">
+          Independent community support for guidance, emergency financial help, and volunteer-driven care.
+        </p>
+      </div>
+
+      <div>
+        <h4>Direct Contact</h4>
+        <ul class="footer-links">
+          <li>Email: <a href="mailto:mobin8933033@gmail.com">mobin8933033@gmail.com</a></li>
+          <li>Contact No: <a href="tel:73899872663">73899872663</a></li>
+          <li><a href="#support-desk" data-select-cause="counselling">Guidance &amp; Counselling Desk</a></li>
+          <li><a href="#support-desk" data-select-cause="financial">Financial Relief Desk</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Navigate</h4>
+        <ul class="footer-links">
+          <li><a href="#causes">Our Causes</a></li>
+          <li><a href="#support-desk">Submit a Request</a></li>
+          <li><a href="#programs">Initiatives</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>&copy; <span id="yearSpan">2026</span> PathSaathi. Built for direct community support &amp; static web hosting.</small>
+    </div>
+  </footer>
+
+  <!-- Saved Submissions Modal -->
+  <div class="modal-backdrop" id="historyModal" hidden role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="historyModalTitle">Saved Submissions (This Browser)</h3>
+        <button type="button" class="close-btn" id="closeHistoryBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-sub">Requests submitted on this device are kept locally so you can review or re-send them anytime.</p>
+      <div class="history-list" id="historyList"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">Clear Saved History</button>
+        <button type="button" class="btn btn-primary btn-sm" id="closeHistoryBtn2">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
