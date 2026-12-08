@@ -2,8 +2,10 @@
   "use strict";
 
   const TARGET_EMAIL = "mobin8933033@gmail.com";
+  const FORMSUBMIT_STANDARD_ENDPOINT = `https://formsubmit.co/${TARGET_EMAIL}`;
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
   const STORAGE_KEY = "pathsaathi_requests_v1";
+  let lastSubmittedData = null;
 
   const CAUSE_CONFIG = {
     counselling: {
@@ -134,6 +136,7 @@
   const confirmDeliveryMessage = document.getElementById("confirmDeliveryMessage");
   const confirmRecipient = document.getElementById("confirmRecipient");
   const mailPreview = document.getElementById("mailPreview");
+  const directPostBtn = document.getElementById("directPostBtn");
   const gmailActionBtn = document.getElementById("gmailActionBtn");
   const mailtoActionBtn = document.getElementById("mailtoActionBtn");
   const copyPayloadBtn = document.getElementById("copyPayloadBtn");
@@ -386,6 +389,40 @@
       .join("");
   }
 
+  function submitStandardPostForm(entry, subject) {
+    const tempForm = document.createElement("form");
+    tempForm.method = "POST";
+    tempForm.action = FORMSUBMIT_STANDARD_ENDPOINT;
+    tempForm.style.display = "none";
+
+    const fields = {
+      _subject: subject,
+      _replyto: entry.emailAddress,
+      _template: "table",
+      _next: window.location.href,
+      reference_id: entry.ref,
+      cause: entry.causeLabel,
+      topic: entry.subTopic,
+      name: entry.fullName,
+      contact_number: entry.contactNumber,
+      email: entry.emailAddress,
+      preferred_reply: entry.preferredContact,
+      city_region: entry.cityLocation || "Not specified",
+      message: entry.message
+    };
+
+    Object.entries(fields).forEach(([key, value]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = value;
+      tempForm.appendChild(input);
+    });
+
+    document.body.appendChild(tempForm);
+    tempForm.submit();
+  }
+
   async function sendViaWebRelay(entry, subject) {
     // FormSubmit AJAX requires http:// or https:// origin (such as GitHub Pages)
     if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
@@ -455,9 +492,11 @@
     saveHistory(existing.slice(0, 25));
 
     const mail = buildMailPayload(entry);
+    lastSubmittedData = { entry, subject: mail.subject };
 
     // Show immediate progress state
     submitBtn.disabled = true;
+    directPostBtn.hidden = true;
     confirmBadge.className = "confirm-badge pending";
     confirmBadge.textContent = "Sending Request...";
     confirmRef.textContent = entry.ref;
@@ -482,8 +521,7 @@
       confirmBadge.className = "confirm-badge";
       confirmBadge.textContent = "Submitted to Inbox";
       confirmDeliveryMessage.innerHTML =
-        `Your request has been sent to <strong>${escapeHtml(TARGET_EMAIL)}</strong> and saved in this browser. ` +
-        `If this is the first live submission on a new domain, check ${escapeHtml(TARGET_EMAIL)} once to confirm the FormSubmit activation email.`;
+        `Your request has been sent directly to <strong>${escapeHtml(TARGET_EMAIL)}</strong> and saved in this browser.`;
     } else if (result.reason === "local-file") {
       confirmBadge.className = "confirm-badge fallback";
       confirmBadge.textContent = "Saved Locally — Choose Send Option";
@@ -491,11 +529,18 @@
         `You are viewing this file locally from your computer (<code>file://</code>), so automatic web email relay is paused until hosted on GitHub Pages (<code>https://</code>). ` +
         `Click <strong>Send via Gmail (Web)</strong> or <strong>Send via Email App</strong> below to send directly to <strong>${escapeHtml(TARGET_EMAIL)}</strong>.`;
     } else {
+      directPostBtn.hidden = false;
       confirmBadge.className = "confirm-badge fallback";
-      confirmBadge.textContent = "Action Needed to Deliver Email";
+      confirmBadge.textContent = "One-Time Activation Needed";
       confirmDeliveryMessage.innerHTML =
-        `Your details are saved in this browser, but the automatic email relay could not complete (${escapeHtml(result.reason)}). ` +
-        `Please click <strong>Send via Gmail (Web)</strong> or <strong>Send via Email App</strong> below to deliver directly to <strong>${escapeHtml(TARGET_EMAIL)}</strong>.`;
+        `Direct background delivery to <strong>${escapeHtml(TARGET_EMAIL)}</strong> needs a <strong>one-time FormSubmit activation</strong> (or was blocked by browser/network). ` +
+        `Click <strong>Send Directly &amp; Activate Auto-Email</strong> below once—then check <strong>${escapeHtml(TARGET_EMAIL)}</strong> to click "Activate Form". After that, all future submissions send automatically on Submit.`;
+    }
+  });
+
+  directPostBtn.addEventListener("click", () => {
+    if (lastSubmittedData) {
+      submitStandardPostForm(lastSubmittedData.entry, lastSubmittedData.subject);
     }
   });
 
